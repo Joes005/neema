@@ -24,7 +24,7 @@ export default function ProjectsPage() {
               <h1 className="display-1 mt-4 text-[#1C1B18] max-w-3xl leading-[1.1]">
                 Every residence carries its own fingerprint.
               </h1>
-              <p className="mt-6 sm:mt-8 max-w-xl text-[#1C1B18]/80 text-[14px] sm:text-[15px] font-normal leading-relaxed">
+              <p className="mt-6 sm:mt-8 max-w-xl text-[#1C1B18]/80 text-[14px] sm:text-[15px] font-normal leading-relaxed prose-justify">
                 A selection of spaces from our signature personalised residential portfolio. Full project studies are shared on request.
               </p>
             </RevealOnScroll>

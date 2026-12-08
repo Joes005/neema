@@ -58,7 +58,7 @@ export default function ServicesPage() {
               <h1 className="display-1 mt-4 text-[#1C1B18] max-w-3xl leading-[1.1]">
                 Designed in-house.<br/>Delivered in-house.
               </h1>
-              <p className="mt-6 sm:mt-8 max-w-xl text-[#1C1B18]/80 text-base sm:text-lg font-normal leading-relaxed">
+              <p className="mt-6 sm:mt-8 max-w-xl text-[#1C1B18]/80 text-base sm:text-lg font-normal leading-relaxed prose-justify">
                 LUVELLE INTERIORS works across the full residence, from the first layout to the last finish, for projects typically valued between ₹5 lakh and ₹40 lakh+.
               </p>
             </RevealOnScroll>
@@ -76,7 +76,7 @@ export default function ServicesPage() {
                     <h3 className="font-serif text-2xl text-[#1C1B18] mt-4 mb-3">
                       {srv.title}
                     </h3>
-                    <p className="text-sm text-[#1C1B18]/80 leading-relaxed font-normal">
+                    <p className="text-sm text-[#1C1B18]/80 leading-relaxed font-normal prose-justify">
                       {srv.description}
                     </p>
                   </div>
@@ -108,7 +108,7 @@ export default function ServicesPage() {
                   <h2 className="display-2 mt-4 text-[#1C1B18] leading-[1.1]">
                     You approve the specification, not a slogan.
                   </h2>
-                  <p className="mt-6 text-[#1C1B18]/80 text-[15px] leading-relaxed font-normal">
+                  <p className="mt-6 text-[#1C1B18]/80 text-[15px] leading-relaxed font-normal prose-justify">
                     Each service is quoted against a written specification: materials, brands, finishes and inclusions. What is not in the specification is not in the price, and both are visible from the start.
                   </p>
                   <button className="mt-8 sm:mt-10 w-full sm:w-auto px-8 py-4 border border-[#1C1B18] text-[#1C1B18] text-xs font-semibold tracking-[0.2em] uppercase hover:bg-[#1C1B18] hover:text-[#F9F8F3] transition-colors duration-300">

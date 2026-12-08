@@ -126,7 +126,7 @@ export default function ProjectsPinnedHorizontal() {
     <section id="projects" ref={triggerRef} className="relative bg-[#1C1B18] text-[#F9F8F3] overflow-hidden">
       {/* Desktop View: Pinned Horizontal Journey */}
       {!isMobile ? (
-        <div className="h-screen w-full flex flex-col justify-between py-12">
+        <div className="h-screen w-full flex flex-col justify-between pt-24 pb-8 lg:pt-28 lg:pb-10">
           {/* Header */}
           <div className="mx-auto max-w-7xl px-6 lg:px-10 w-full flex justify-between items-end">
             <div>

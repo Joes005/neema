@@ -115,7 +115,7 @@ function ServiceChapter({
           {service.category}
         </p>
         <h3 className="display-2 mt-4 text-[#F9F8F3] leading-tight">{service.title}</h3>
-        <p className="mt-4 sm:mt-6 text-sm sm:text-base text-[#F9F8F3]/75 font-light leading-relaxed">
+        <p className="mt-4 sm:mt-6 text-sm sm:text-base text-[#F9F8F3]/75 font-light leading-relaxed prose-justify">
           {service.description}
         </p>
 

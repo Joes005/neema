@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle, Send } from "lucide-react";
+import { submitInquiry } from "@/config/submitInquiry";
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -11,6 +12,8 @@ interface ConsultationModalProps {
 export default function ConsultationModal({ isOpen, onClose }: ConsultationModalProps) {
   const [mounted, setMounted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -36,9 +39,22 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
     }
   }, [isOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    const result = await submitInquiry({
+      ...formData,
+      source: "consultation_modal",
+    });
+
+    setIsSubmitting(false);
+    if (result.success) {
+      setSubmitted(true);
+    } else {
+      setErrorMessage(result.message);
+    }
   };
 
   const handleReset = () => {
@@ -194,10 +210,20 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                     />
                   </div>
 
+                  {errorMessage && (
+                    <div className="rounded-lg border border-red-400/30 bg-red-950/50 px-4 py-3 text-xs text-red-200">
+                      {errorMessage}
+                    </div>
+                  )}
+
                   <div className="pt-2">
-                    <button type="submit" className="btn-ink w-full py-3.5 cursor-pointer">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="btn-ink w-full py-3.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
                       <span className="flex items-center justify-center gap-2">
-                        <span>Submit Consultation Request</span>
+                        <span>{isSubmitting ? "Sending Request..." : "Submit Consultation Request"}</span>
                         <Send className="w-4 h-4" />
                       </span>
                     </button>

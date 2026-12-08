@@ -41,12 +41,12 @@ export default function BeforeAfterScroll() {
       ref={containerRef}
       className="relative h-[160vh] sm:h-[190vh] lg:h-[220vh] bg-[#1C1B18] text-[#F9F8F3]"
     >
-      <div className="sticky top-0 min-h-[100dvh] h-[100dvh] w-full flex flex-col justify-between py-5 sm:py-10 px-4 sm:px-6 lg:px-16">
+      <div className="sticky top-0 min-h-[100dvh] h-[100dvh] w-full flex flex-col justify-between pt-20 pb-5 sm:pt-24 sm:pb-8 lg:pt-28 lg:pb-10 px-4 sm:px-6 lg:px-16">
         {/* Header */}
         <div className="mx-auto max-w-7xl w-full text-center z-20">
           <p className="eyebrow text-[#C5A880]">07 · Transformation Story</p>
           <h2 className="display-1 mt-1 sm:mt-2 text-[#F9F8F3]">From Blueprint to Living Space</h2>
-          <p className="lede mt-2 sm:mt-3 text-[#F9F8F3]/70 max-w-xl mx-auto text-xs sm:text-base">
+          <p className="mt-2 sm:mt-3 text-[#F9F8F3]/70 max-w-xl mx-auto text-xs sm:text-base text-center leading-relaxed">
             Scroll to reveal the architectural transformation of a signature residence.
           </p>
         </div>

@@ -85,6 +85,13 @@
   font-weight: 400;
   line-height: 1.65;
   color: var(--muted-foreground);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.prose-justify {
+  text-align: justify;
+  hyphens: auto;
 }
 
 /* Button & Micro-interactions */

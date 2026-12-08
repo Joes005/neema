@@ -79,7 +79,7 @@ export default function ProcessPage() {
                       <h3 className="font-serif text-2xl text-[#1C1B18]">
                         {phase.title}
                       </h3>
-                      <p className="text-sm font-normal leading-relaxed text-[#1C1B18]/80 mt-3">
+                      <p className="text-sm font-normal leading-relaxed text-[#1C1B18]/80 mt-3 prose-justify">
                         {phase.description}
                       </p>
                     </div>

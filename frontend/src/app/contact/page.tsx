@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import ConsultationCTA from "@/components/ConsultationCTA";
 import Footer from "@/components/Footer";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import { Mail, MapPin, Phone, Clock } from "lucide-react";
+import { Mail, MapPin, Phone, Clock, CheckCircle } from "lucide-react";
+import { submitInquiry } from "@/config/submitInquiry";
 
 export const metadata = {
   title: "Contact | LUVELLE INTERIORS",
@@ -12,6 +13,37 @@ export const metadata = {
 };
 
 export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ type: "idle" | "success" | "error"; message: string }>({
+    type: "idle",
+    message: "",
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setStatus({ type: "idle", message: "" });
+
+    const result = await submitInquiry({
+      ...formData,
+      source: "contact_page",
+    });
+
+    setIsSubmitting(false);
+    if (result.success) {
+      setStatus({ type: "success", message: result.message });
+      setFormData({ name: "", phone: "", email: "", message: "" });
+    } else {
+      setStatus({ type: "error", message: result.message });
+    }
+  };
+
   return (
     <div className="relative z-0 bg-[#1C1B18]">
       <div className="relative z-10 bg-[#F9F8F3] text-[#1C1B18] min-h-screen flex flex-col overflow-x-hidden shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
@@ -31,7 +63,7 @@ export default function ContactPage() {
 
             <div className="mt-8 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12">
               {/* Direct Contact Info */}
-              <div className="lg:col-span-5 space-y-6 sm:space-y-8 bg-white p-4 sm:p-8 lg:p-10 rounded-2xl border border-[#1C1B18]/10 shadow-sm">
+              <div className="lg:col-span-5 space-y-6 sm:space-y-8 bg-white p-5 sm:p-8 lg:p-10 rounded-2xl border border-[#1C1B18]/10 shadow-sm min-w-0">
                 <div>
                   <h3 className="font-serif text-2xl text-[#1C1B18] mb-1">
                     Studio Details
@@ -77,7 +109,7 @@ export default function ContactPage() {
                       </h4>
                       <a
                         href="mailto:studio@luvelleinteriors.com"
-                        className="text-sm text-[#C5A880] hover:underline mt-0.5 block"
+                        className="text-sm text-[#C5A880] hover:underline mt-0.5 block break-all"
                       >
                         studio@luvelleinteriors.com
                       </a>
@@ -114,7 +146,7 @@ export default function ContactPage() {
               </div>
 
               {/* Inline Form Container */}
-              <div className="lg:col-span-7 bg-white p-4 sm:p-8 lg:p-10 rounded-2xl border border-[#1C1B18]/10 shadow-sm">
+              <div className="lg:col-span-7 bg-white p-5 sm:p-8 lg:p-10 rounded-2xl border border-[#1C1B18]/10 shadow-sm min-w-0">
                 <h3 className="font-serif text-2xl text-[#1C1B18] mb-2">
                   Send a Direct Message
                 </h3>
@@ -122,7 +154,7 @@ export default function ContactPage() {
                   Our team responds to all residential project inquiries within 24 hours.
                 </p>
 
-                <form className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs uppercase tracking-[0.16em] text-[#1C1B18]/70 mb-1.5 font-medium">
@@ -131,6 +163,8 @@ export default function ContactPage() {
                       <input
                         type="text"
                         required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Your Name"
                         className="w-full bg-[#F9F8F3] border border-[#1C1B18]/15 rounded-lg px-4 py-3 text-sm text-[#1C1B18] focus:outline-none focus:border-[#C5A880]"
                       />
@@ -142,6 +176,8 @@ export default function ContactPage() {
                       <input
                         type="tel"
                         required
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98765 43210"
                         className="w-full bg-[#F9F8F3] border border-[#1C1B18]/15 rounded-lg px-4 py-3 text-sm text-[#1C1B18] focus:outline-none focus:border-[#C5A880]"
                       />
@@ -155,6 +191,8 @@ export default function ContactPage() {
                     <input
                       type="email"
                       required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="name@domain.com"
                       className="w-full bg-[#F9F8F3] border border-[#1C1B18]/15 rounded-lg px-4 py-3 text-sm text-[#1C1B18] focus:outline-none focus:border-[#C5A880]"
                     />
@@ -166,13 +204,32 @@ export default function ContactPage() {
                     </label>
                     <textarea
                       rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us about the property location, size, and your planned handover date..."
                       className="w-full bg-[#F9F8F3] border border-[#1C1B18]/15 rounded-lg px-4 py-3 text-sm text-[#1C1B18] focus:outline-none focus:border-[#C5A880]"
                     />
                   </div>
 
-                  <button type="submit" className="btn-ink w-full py-3.5">
-                    <span>Submit Inquiry</span>
+                  {status.type === "success" && (
+                    <div className="flex items-start gap-2.5 rounded-lg border border-emerald-700/20 bg-emerald-50 px-4 py-3 text-xs sm:text-sm text-emerald-900">
+                      <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
+                      <span>{status.message}</span>
+                    </div>
+                  )}
+
+                  {status.type === "error" && (
+                    <div className="rounded-lg border border-red-700/20 bg-red-50 px-4 py-3 text-xs sm:text-sm text-red-900">
+                      {status.message}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="btn-ink w-full py-3.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    <span>{isSubmitting ? "Sending Inquiry..." : "Submit Inquiry"}</span>
                   </button>
                 </form>
               </div>

@@ -47,7 +47,7 @@ export default function MaterialStoryteller() {
       ref={containerRef}
       className="relative h-[220vh] sm:h-[280vh] lg:h-[320vh] bg-[#141312] text-[#F7F5F0]"
     >
-      <div className="sticky top-0 min-h-[100dvh] h-[100dvh] w-full flex flex-col justify-between py-5 sm:py-10 px-4 sm:px-6 lg:px-16 overflow-hidden">
+      <div className="sticky top-0 min-h-[100dvh] h-[100dvh] w-full flex flex-col justify-between pt-20 pb-5 sm:pt-24 sm:pb-8 lg:pt-28 lg:pb-10 px-4 sm:px-6 lg:px-16 overflow-hidden">
         {/* Section Header */}
         <div className="mx-auto max-w-7xl w-full flex justify-between items-center z-20">
           <div>

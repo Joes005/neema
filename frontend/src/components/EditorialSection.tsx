@@ -340,7 +340,7 @@ function PillarBlock({
 
               <h3 className="display-2 mt-4 leading-[1.12]">{pillar.heading}</h3>
 
-              <p className="mt-4 sm:mt-6 text-sm sm:text-base leading-relaxed opacity-85 font-light max-w-xl">
+              <p className="mt-4 sm:mt-6 text-sm sm:text-base leading-relaxed opacity-85 font-light max-w-xl prose-justify">
                 {pillar.description}
               </p>
 

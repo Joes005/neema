@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\GalleryController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,3 +28,5 @@ Route::prefix('projects')->group(function () {
     Route::put('/{id}', [GalleryController::class, 'update']);
     Route::delete('/{id}', [GalleryController::class, 'destroy']);
 });
+
+Route::post('/contact', [ContactController::class, 'store']);

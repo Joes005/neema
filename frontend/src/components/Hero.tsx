@@ -403,7 +403,7 @@ export default function Hero({ isLoaded: isLoadedProp }: HeroProps) {
           )}
 
           {/* Content Overlay — copy fades into place as the door opens */}
-          <div className="absolute inset-0 z-20 flex items-end" style={{ isolation: "isolate" }}>
+          <div className="absolute inset-0 z-20 flex items-end pt-24 sm:pt-28 lg:pt-32" style={{ isolation: "isolate" }}>
             {/* Static legibility scrim behind the copy — deliberately not scroll-animated.
                 Spans the full viewport (not just a bottom box) so both gradients fade to
                 true zero within the div itself, instead of getting hard-clipped where a
@@ -412,10 +412,10 @@ export default function Hero({ isLoaded: isLoadedProp }: HeroProps) {
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(to top, rgba(10,9,8,0.72) 0%, rgba(10,9,8,0.4) 26%, rgba(10,9,8,0.08) 52%, transparent 75%), linear-gradient(to right, rgba(10,9,8,0.45) 0%, rgba(10,9,8,0.15) 40%, transparent 65%)",
+                  "linear-gradient(to top, rgba(10,9,8,0.75) 0%, rgba(10,9,8,0.42) 28%, rgba(10,9,8,0.10) 54%, transparent 78%), linear-gradient(to right, rgba(10,9,8,0.48) 0%, rgba(10,9,8,0.16) 42%, transparent 68%)",
               }}
             />
-            <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pb-16 sm:pb-16 lg:px-10 lg:pb-24">
+            <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pb-8 sm:pb-12 lg:px-10 lg:pb-16 xl:pb-20">
               {/* Shared scroll-driven exit — the whole copy block moves up and out
                   together once the autoplay entrance below has settled. */}
               <motion.div style={{ y: shouldReduceMotion ? "0%" : scrollExitY }}>
@@ -440,7 +440,7 @@ export default function Hero({ isLoaded: isLoadedProp }: HeroProps) {
                   </div>
 
                   {/* Main Heading Reveal */}
-                  <h1 className="mt-4 sm:mt-6 font-serif text-[#F9F8F3] text-[clamp(1.75rem,5.6vw,4.5rem)] font-medium leading-[1.18] sm:leading-[1.12] tracking-tight">
+                  <h1 className="mt-3 sm:mt-4 lg:mt-5 font-serif text-[#F9F8F3] text-[clamp(1.65rem,min(4.8vw,6.8vh),4.25rem)] font-medium leading-[1.15] sm:leading-[1.12] tracking-tight">
                     <span className="block overflow-hidden" style={maskLayerStyle}>
                       <motion.span
                         className="block"
@@ -464,19 +464,19 @@ export default function Hero({ isLoaded: isLoadedProp }: HeroProps) {
                   </h1>
 
                   {/* Supporting Text Reveal */}
-                  <div className="overflow-hidden mt-4 sm:mt-6" style={maskLayerStyle}>
+                  <div className="overflow-hidden mt-3 sm:mt-4 lg:mt-5" style={maskLayerStyle}>
                     <motion.p
                       initial={{ opacity: 0 }}
                       animate={{ opacity: doorOpen ? 1 : 0 }}
                       transition={textEnterTransition(3)}
-                      className="max-w-xl font-serif text-base sm:text-xl italic text-[#C5A880]"
+                      className="max-w-xl font-serif text-sm sm:text-lg lg:text-xl italic text-[#C5A880]"
                     >
                       Curating Signature Spaces
                     </motion.p>
                   </div>
 
                   {/* CTA Button Reveal */}
-                  <div className="overflow-hidden mt-8 sm:mt-10" style={maskLayerStyle}>
+                  <div className="overflow-hidden mt-5 sm:mt-7 lg:mt-8" style={maskLayerStyle}>
                     <motion.div
                       initial={{ opacity: 0 }}
                       animate={{ opacity: doorOpen ? 1 : 0 }}
@@ -485,7 +485,7 @@ export default function Hero({ isLoaded: isLoadedProp }: HeroProps) {
                     >
                       <Link
                         to="/contact"
-                        className="btn-ink bg-[#C5A880] text-[#1C1B18] hover:bg-[#F9F8F3] px-6 py-3 text-xs sm:text-sm tracking-[0.16em]"
+                        className="btn-ink bg-[#C5A880] text-[#1C1B18] hover:bg-[#F9F8F3] px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm tracking-[0.16em]"
                       >
                         Start a project
                       </Link>
